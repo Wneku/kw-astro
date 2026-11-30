@@ -7,7 +7,7 @@
  *   <Cta label="Umów rozmowę" href="/kontakt/" />          → <p class="cta"><a class="btn" href="/kontakt/">Umów rozmowę</a></p>
  *   <CtaBox tytul="…" tekst="…" przycisk="Umów rozmowę" href="/kontakt/" link="Oferta" linkHref="/oferta/" />
  *                                                           → <aside class="cta-box">nagłówek, opis, przycisk i opcjonalny link</aside>
- *   <Ramka typ="info" tytul="Ważne">…treść…</Ramka>          → <aside class="callout callout--info"><p class="callout__title">Ważne</p>…</aside>
+ *   <Ramka typ="info|uwaga|wskazowka|skrot" tytul="Ważne">…treść…</Ramka>   (skrot = box „W skrócie”)          → <aside class="callout callout--info"><p class="callout__title">Ważne</p>…</aside>
  *   <LinkRel href="https://x.pl" nofollow nowaKarta>tekst</LinkRel>
  *                                                           → <a href="https://x.pl" rel="nofollow noopener" target="_blank">tekst</a>
  *
@@ -39,7 +39,9 @@ const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/
 const tagRe = (name, kind) =>
   kind === 'self' ? new RegExp(`^<${name}\\b([^>]*?)\\/>\\s*$`) : kind === 'open' ? new RegExp(`^<${name}\\b([^>]*)>\\s*$`) : new RegExp(`^<\\/${name}>\\s*$`);
 
-const RAMKA_TYPY = new Set(['info', 'uwaga', 'wskazowka']);
+const RAMKA_TYPY = new Set(['info', 'uwaga', 'wskazowka', 'skrot']);
+/** Domyślne tytuły ramek (gdy pole „tytul” jest puste) */
+const RAMKA_TYTUL = { skrot: 'W skrócie' };
 
 const dedent = (text) => {
   const lines = text.replace(/^\n+|\s+$/g, '').split('\n');
@@ -66,8 +68,10 @@ export default function remarkComponents(options = {}) {
   const processor = this;
 
   const ramka = (attrs, children) => {
-    const { typ, tytul } = attrs;
+    const { typ } = attrs;
     const variant = RAMKA_TYPY.has(typ) ? typ : 'info';
+    // w edytorze zostaje to, co wpisano; na stronie pusty tytuł „W skrócie” dostaje domyślny
+    const tytul = editor ? attrs.tytul : attrs.tytul || RAMKA_TYTUL[variant];
     if (editor) {
       return {
         type: 'blockquote',

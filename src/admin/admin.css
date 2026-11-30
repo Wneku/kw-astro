@@ -596,6 +596,14 @@ astro-dev-toolbar {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.adm-prose aside[data-ramka][data-typ='skrot']::before {
+  content: 'W skrócie';
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-heading);
+}
 .adm-prose aside[data-ramka][data-tytul]::before {
   content: 'Ramka · ' attr(data-typ) '\A' attr(data-tytul);
   white-space: pre-wrap;

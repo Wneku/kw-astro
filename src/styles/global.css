@@ -192,6 +192,52 @@ button {
   --callout: #1a9a5b;
   --callout-bg: #eaf7f0;
 }
+/* Box „W skrócie” (ramka typ="skrot") – wyróżnione podsumowanie wpisu */
+.prose .callout--skrot {
+  --callout: var(--color-primary);
+  position: relative;
+  padding: var(--space-l) var(--space-xl);
+  border: 1px solid rgb(40 114 250 / 0.22);
+  border-radius: var(--radius-l);
+  background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 100%);
+  box-shadow: var(--shadow-s);
+}
+.prose .callout--skrot .callout__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: var(--step-1);
+}
+.prose .callout--skrot .callout__title::before {
+  content: '';
+  flex: none;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 50%;
+  background: var(--color-primary)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M13 2 4 14h6l-1 8 9-12h-6z'/%3E%3C/svg%3E")
+    center / 55% no-repeat;
+}
+.prose .callout--skrot ul {
+  list-style: none;
+  padding-left: 0;
+}
+.prose .callout--skrot li {
+  position: relative;
+  padding-left: 1.9em;
+}
+.prose .callout--skrot li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 50%;
+  background: rgb(40 114 250 / 0.14)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232872fa' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E")
+    center / 70% no-repeat;
+}
 .prose .callout > * + * {
   margin-top: 0.6em;
 }

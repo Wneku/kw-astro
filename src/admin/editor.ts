@@ -22,6 +22,7 @@ const RAMKA_TYPY = [
   { value: 'info', label: 'Informacja' },
   { value: 'uwaga', label: 'Uwaga' },
   { value: 'wskazowka', label: 'Wskazówka' },
+  { value: 'skrot', label: 'W skrócie' },
 ];
 
 // ---------- węzły własne ----------
@@ -297,7 +298,7 @@ async function ramkaDialog(editor: Editor, edit = false) {
     title: 'Ramka',
     body: `
       <label class="adm-f"><span>Rodzaj</span><select name="typ">${RAMKA_TYPY.map((t) => `<option value="${t.value}" ${t.value === cur.typ ? 'selected' : ''}>${t.label}</option>`).join('')}</select></label>
-      <label class="adm-f"><span>Tytuł (opcjonalnie)</span><input name="tytul" value="${esc(cur.tytul ?? '')}"></label>
+      <label class="adm-f"><span>Tytuł (opcjonalnie; „W skrócie” bez tytułu wyświetli się jako „W skrócie”)</span><input name="tytul" value="${esc(cur.tytul ?? '')}"></label>
       ${edit ? '' : '<p class="adm-hint">Zaznaczony tekst trafi do ramki. Treść ramki piszesz normalnie w edytorze.</p>'}`,
     actions: [...(edit ? [{ value: 'remove', label: 'Usuń ramkę (zostaw treść)', kind: 'danger' as const }] : []), { value: 'ok', label: edit ? 'Zapisz' : 'Wstaw', kind: 'primary' as const }],
   });
@@ -306,6 +307,22 @@ async function ramkaDialog(editor: Editor, edit = false) {
   const attrs = { typ: String(res.data.typ), tytul: String(res.data.tytul ?? '').trim() };
   if (edit) editor.chain().focus().updateAttributes('ramka', attrs).run();
   else editor.chain().focus().wrapIn('ramka', attrs).run();
+}
+
+/** Box „W skrócie”: zaznaczony tekst trafia do środka, bez zaznaczenia – gotowa lista do uzupełnienia */
+function insertSkrot(editor: Editor) {
+  if (editor.isActive('ramka')) return ramkaDialog(editor, true);
+  if (!editor.state.selection.empty) return editor.chain().focus().wrapIn('ramka', { typ: 'skrot', tytul: '' }).run();
+  const item = (text: string) => ({ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] });
+  editor
+    .chain()
+    .focus()
+    .insertContent({
+      type: 'ramka',
+      attrs: { typ: 'skrot', tytul: '' },
+      content: [{ type: 'bulletList', content: [item('Najważniejsza informacja z wpisu'), item('Druga kluczowa rzecz'), item('Trzecia – co czytelnik ma zapamiętać')] }],
+    })
+    .run();
 }
 
 // ---------- pasek narzędzi ----------
@@ -424,7 +441,8 @@ export function createEditor(mount: HTMLElement, html: string, ctx: EditorContex
     [
       { id: 'cta', label: 'Przycisk', title: 'Przycisk CTA', run: () => ctaDialog(editor) },
       { id: 'ctaBox', label: 'Box CTA', title: 'Box CTA: nagłówek, opis, przycisk i drugi link', run: () => ctaBoxDialog(editor, ctx) },
-      { id: 'ramka', label: 'Ramka', title: 'Ramka: informacja / uwaga / wskazówka', run: () => ramkaDialog(editor), active: () => editor.isActive('ramka') },
+      { id: 'skrot', label: 'W skrócie', title: 'Box „W skrócie” – najważniejsze punkty wpisu', run: () => insertSkrot(editor), active: () => editor.isActive('ramka', { typ: 'skrot' }) },
+      { id: 'ramka', label: 'Ramka', title: 'Ramka: informacja / uwaga / wskazówka / w skrócie', run: () => ramkaDialog(editor), active: () => editor.isActive('ramka') },
       { id: 'raw', label: '&lt;HTML&gt;', title: 'Blok kodu HTML (embed, iframe…)', run: () => rawDialog(editor) },
       { id: 'pre', label: '{ }', title: 'Blok kodu (wyświetlany jako kod)', run: () => c().toggleCodeBlock().run(), active: () => editor.isActive('codeBlock') },
       { id: 'hr', label: '―', title: 'Linia pozioma', run: () => c().setHorizontalRule().run() },
