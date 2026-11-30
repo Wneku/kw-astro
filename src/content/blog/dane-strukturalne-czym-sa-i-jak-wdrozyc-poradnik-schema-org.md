@@ -31,7 +31,7 @@ Dane strukturalne (Schema.org) to dodatkowe informacje umieszczane w kodzie stro
 
 <Ramka typ="skrot">
 
-- Dane strukturalne ([Schema.org](http://Schema.org)) pomagają wyszukiwarkom i AI zrozumieć, czym jest Twoja strona, firma, autor lub usługa.
+- Dane strukturalne (<LinkRel href="http://Schema.org" nofollow>Schema.org</LinkRel>) pomagają wyszukiwarkom i AI zrozumieć, czym jest Twoja strona, firma, autor lub usługa.
 - Najpopularniejszym formatem wdrożenia jest JSON-LD.
 - Dane strukturalne mogą zwiększyć szansę na wyświetlenie rozszerzonych wyników wyszukiwania.
 - Dane strukturalne nie są bezpośrednim czynnikiem rankingowym, ale wspierają interpretację treści.
@@ -117,7 +117,7 @@ Poniżej screen danych strukturalnych dla Organizacji.
 Są co najmniej trzy drogi do wdrożenia danych strukturalnych:
 
 - ręczne pisanie kodu korzystając z dokumentacji schema.org,
-- użycie generatora schema (np. <https://technicalseo.com/tools/schema-markup-generator/>),
+- użycie generatora schema (np. <LinkRel href="https://technicalseo.com/tools/schema-markup-generator/" nofollow>https\://technicalseo.com/tools/schema-markup-generator/</LinkRel>),
 - w przypadku korzystania z WordPressa użycie wtyczki takiej jak RankMath czy All in One SEO. Inne popularne CMSy posiadają również dedykowane rozwiązania do automatycznego generowania danych strukturalnych.
 
 **TIP: Niektóre szablony WordPress – w szczególności Buildery mają funkcję generowania automatycznych danych strukturalnych. Sprawdź w ustawieniach szablonu, jak je wyłączyć jeśli korzystasz z wtyczki lub sam dodajesz kod.**
@@ -126,8 +126,8 @@ Są co najmniej trzy drogi do wdrożenia danych strukturalnych:
 
 Poprawność danych strukturalnych można przetestować po wdrożeniu na produkcję lub przed wdrożeniem. Do testów używa się dwóch narzędzi:
 
-- [Schema Markup Validator](https://validator.schema.org/) od schema.org. Sprawdza całą składnię schema.org, nie skupia się na typach wspieranych przez Google.
-- [Rich Results Test](https://search.google.com/test/rich-results) od Google. Sprawdza, czy kod kwalifikuje się do rozszerzonych wyników wyszukiwania.
+- <LinkRel href="https://validator.schema.org/" nofollow>Schema Markup Validator</LinkRel> od schema.org. Sprawdza całą składnię schema.org, nie skupia się na typach wspieranych przez Google.
+- <LinkRel href="https://search.google.com/test/rich-results" nofollow>Rich Results Test</LinkRel> od Google. Sprawdza, czy kod kwalifikuje się do rozszerzonych wyników wyszukiwania.
 
 Kolejnym narzędziem do monitoringu poprawności i ewentualnych uwag w Schemie jest Google Search Console. W zależności od typu danych strukturalnych w panelu GSC mogą pojawić się następujące zakładki:
 
@@ -226,7 +226,7 @@ Najczęściej pojawiające się problemy dotyczące wdrożenia Schema to:
 
 ## Źródła
 
-- „We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved” Louise Linehan, Xibeijia Guan <https://ahrefs.com/blog/schema-ai-citations/>
-- „Schema.org. Dane strukturalne, które rozumie Google (i co z nich zostaje w erze AI)” Ewelina Podrez-Siama <https://podrez.pl/dane-strukturalne-schema-w-pigulce/>
-- <https://schema.org>
-- <https://developers.google.com/search/updates?hl=pl#removing-faq-rich-result>
+- „We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved” Louise Linehan, Xibeijia Guan <LinkRel href="https://ahrefs.com/blog/schema-ai-citations/" nofollow>https\://ahrefs.com/blog/schema-ai-citations/</LinkRel>
+- „Schema.org. Dane strukturalne, które rozumie Google (i co z nich zostaje w erze AI)” Ewelina Podrez-Siama <LinkRel href="https://podrez.pl/dane-strukturalne-schema-w-pigulce/" nofollow>https\://podrez.pl/dane-strukturalne-schema-w-pigulce/</LinkRel>
+- <LinkRel href="https://schema.org" nofollow>https\://schema.org</LinkRel>
+- <LinkRel href="https://developers.google.com/search/updates?hl=pl#removing-faq-rich-result" nofollow>https\://developers.google.com/search/updates?hl=pl#removing-faq-rich-result</LinkRel>
