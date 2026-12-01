@@ -49,7 +49,7 @@ Edytor działa tylko na Twoim komputerze – do builda nic z niego nie trafia (s
   „nowa karta”. Nic nie zaznaczone = zwykły link follow. Kliknięcie w link → pasek nad treścią pokazuje rel → „Edytuj”.
   Linki z atrybutami mają w edytorze przerywane podkreślenie.
 - nagłówki **H2–H4** (lista „Akapit”), pogrubienie, kursywa, listy, cytat, **tabela** (pasek nad treścią: + wiersz / kolumna),
-  **Przycisk** (CTA), **Box CTA** (nagłówek, opis, przycisk i drugi link), **Ramka** (informacja / uwaga / wskazówka + tytuł), blok kodu, linia.
+  **Przycisk** (CTA), **Box CTA** (nagłówek, opis, przycisk i drugi link), **Ramka** (informacja / uwaga / wskazówka / **W skrócie** + tytuł), **Kod** (blok kodu z wyborem języka – na stronie kolorowanie składni i przycisk „Kopiuj”), linia.
 - **Zakładka HTML** – cała treść jako kod do edycji. Elementy, których edytor nie zna (np. `<iframe>`, `<div class>`),
   zamienia na blok „Kod HTML”, więc nic nie ginie. Blok „&lt;HTML&gt;” na pasku wstawia dowolny kod (embed, iframe) 1:1.
 - **FAQ** – w polach po prawej (odpowiedź: zwykły tekst, `**pogrubienie**`, `[link](/adres/)`). Wyświetla się pod treścią,

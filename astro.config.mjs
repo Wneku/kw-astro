@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeHeadingIds from './src/lib/rehype-heading-ids.mjs';
+import rehypeCodeBlocks from './src/lib/rehype-code-blocks.mjs';
 import remarkComponents from './src/lib/remark-components.mjs';
 import adminEditor from './src/admin/integration.mjs';
 import htaccess from './src/integrations/htaccess.mjs';
@@ -22,7 +23,8 @@ export default defineConfig({
       // przycisk, ramka i link z rel z edytora (/admin) → HTML
       remarkPlugins: [remarkComponents],
       // id nagłówków w ASCII – zgodne z kotwicami spisów treści z WordPressa
-      rehypePlugins: [rehypeHeadingIds],
+      // bloki kodu: belka z nazwą języka i przyciskiem „Kopiuj”
+      rehypePlugins: [rehypeHeadingIds, rehypeCodeBlocks],
       // treść 1:1 z WordPressa – bez automatycznej zamiany cudzysłowów
       smartypants: false,
     }),

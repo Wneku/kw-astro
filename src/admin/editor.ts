@@ -325,6 +325,56 @@ function insertSkrot(editor: Editor) {
     .run();
 }
 
+/** Języki bloku kodu (kolorowanie składni na stronie – Shiki). Pusty = zwykły tekst. */
+const CODE_LANGS: [string, string][] = [
+  ['', 'Zwykły tekst'],
+  ['html', 'HTML'],
+  ['css', 'CSS'],
+  ['js', 'JavaScript'],
+  ['ts', 'TypeScript'],
+  ['json', 'JSON (np. schema JSON-LD)'],
+  ['php', 'PHP'],
+  ['python', 'Python'],
+  ['bash', 'Terminal / Bash'],
+  ['apache', '.htaccess (Apache)'],
+  ['xml', 'XML (np. sitemapa)'],
+  ['yaml', 'YAML'],
+  ['sql', 'SQL'],
+  ['md', 'Markdown'],
+];
+const codeLangLabel = (l: string) => CODE_LANGS.find(([v]) => v === (l ?? ''))?.[1] ?? l;
+
+/** Blok kodu: wklejasz kod do pola (spacje i wcięcia zostają 1:1) i wybierasz język */
+async function codeDialog(editor: Editor) {
+  const edit = editor.isActive('codeBlock');
+  const { state } = editor;
+  const cur = edit
+    ? { code: state.selection.$from.parent.textContent, language: String(editor.getAttributes('codeBlock').language ?? '') }
+    : { code: state.doc.textBetween(state.selection.from, state.selection.to, '\n'), language: '' };
+  const res = await modal({
+    title: 'Blok kodu',
+    body: `
+      <label class="adm-f"><span>Język (kolorowanie składni na stronie)</span>
+        <select name="language">${CODE_LANGS.map(([v, l]) => `<option value="${v}" ${v === cur.language ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+      <label class="adm-f"><span>Kod – wklej 1:1, wcięcia i puste linie zostaną zachowane</span>
+        <textarea name="code" rows="14" class="adm-code" spellcheck="false" required>${esc(cur.code)}</textarea></label>
+      <p class="adm-hint">Na stronie blok dostaje belkę z nazwą języka i przyciskiem „Kopiuj”.</p>`,
+    actions: [...(edit ? [{ value: 'remove', label: 'Usuń blok', kind: 'danger' as const }] : []), { value: 'ok', label: edit ? 'Zapisz' : 'Wstaw', kind: 'primary' as const }],
+    wide: true,
+  });
+  if (!res) return editor.commands.focus();
+  if (res.action === 'remove') return editor.chain().focus().deleteNode('codeBlock').run();
+  const code = String(res.data.code ?? '').replace(/\r\n?/g, '\n').replace(/\n+$/, '');
+  const language = String(res.data.language ?? '') || null;
+  if (!code) return editor.commands.focus();
+  const node = { type: 'codeBlock', attrs: { language }, content: [{ type: 'text', text: code }] };
+  if (edit) {
+    const $from = state.selection.$from;
+    const from = $from.before($from.depth);
+    editor.chain().focus().insertContentAt({ from, to: from + $from.parent.nodeSize }, node).run();
+  } else editor.chain().focus().insertContent(node).run();
+}
+
 // ---------- pasek narzędzi ----------
 
 type Btn = { id: string; label: string; title: string; run: () => unknown; active?: () => boolean; enabled?: () => boolean };
@@ -444,7 +494,7 @@ export function createEditor(mount: HTMLElement, html: string, ctx: EditorContex
       { id: 'skrot', label: 'W skrócie', title: 'Box „W skrócie” – najważniejsze punkty wpisu', run: () => insertSkrot(editor), active: () => editor.isActive('ramka', { typ: 'skrot' }) },
       { id: 'ramka', label: 'Ramka', title: 'Ramka: informacja / uwaga / wskazówka / w skrócie', run: () => ramkaDialog(editor), active: () => editor.isActive('ramka') },
       { id: 'raw', label: '&lt;HTML&gt;', title: 'Blok kodu HTML (embed, iframe…)', run: () => rawDialog(editor) },
-      { id: 'pre', label: '{ }', title: 'Blok kodu (wyświetlany jako kod)', run: () => c().toggleCodeBlock().run(), active: () => editor.isActive('codeBlock') },
+      { id: 'pre', label: '{ } Kod', title: 'Blok kodu z wyborem języka (kolorowanie składni, przycisk „Kopiuj” na stronie)', run: () => codeDialog(editor), active: () => editor.isActive('codeBlock') },
       { id: 'hr', label: '―', title: 'Linia pozioma', run: () => c().setHorizontalRule().run() },
     ],
     [
@@ -528,6 +578,13 @@ export function createEditor(mount: HTMLElement, html: string, ctx: EditorContex
         ctxBtn('− wiersz', () => c().deleteRow().run()),
         ctxBtn('− kolumna', () => c().deleteColumn().run()),
         ctxBtn('Usuń tabelę', () => c().deleteTable().run(), 'danger'),
+      );
+    }
+    if (editor.isActive('codeBlock')) {
+      context.append(
+        info(`<b>Blok kodu</b> ${esc(codeLangLabel(editor.getAttributes('codeBlock').language))}`),
+        ctxBtn('Edytuj kod / język', () => codeDialog(editor)),
+        ctxBtn('Usuń blok', () => c().deleteNode('codeBlock').run(), 'danger'),
       );
     }
     if (editor.isActive('ramka') && !node) {

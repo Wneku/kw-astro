@@ -109,5 +109,21 @@ const isProd = import.meta.env.PROD && !IS_TEST;
       });
       openTarget(location.hash);
     </script>
+    <script>
+      // Bloki kodu w treści (src/lib/rehype-code-blocks.mjs): przycisk „Kopiuj”
+      for (const btn of document.querySelectorAll<HTMLButtonElement>('.code-block__copy')) {
+        btn.hidden = false;
+        btn.addEventListener('click', async () => {
+          const code = btn.closest('.code-block')?.querySelector('pre')?.textContent ?? '';
+          try {
+            await navigator.clipboard.writeText(code.replace(/\n$/, ''));
+            btn.textContent = 'Skopiowano ✓';
+          } catch {
+            btn.textContent = 'Nie udało się';
+          }
+          setTimeout(() => (btn.textContent = 'Kopiuj'), 2000);
+        });
+      }
+    </script>
   </body>
 </html>
