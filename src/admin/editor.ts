@@ -375,6 +375,75 @@ async function codeDialog(editor: Editor) {
   } else editor.chain().focus().insertContent(node).run();
 }
 
+/** Wstawianie tabeli jak w Google Docs: najeżdżasz na siatkę i klikasz rozmiar (pierwszy wiersz = nagłówek) */
+let closeTablePicker: (() => void) | null = null;
+function tablePicker(editor: Editor, anchor: HTMLElement) {
+  // drugi klik w przycisk zamyka siatkę
+  if (closeTablePicker) return closeTablePicker();
+  const COLS = 10;
+  const ROWS = 8;
+  const pop = document.createElement('div');
+  pop.className = 'adm-tpick';
+  const grid = document.createElement('div');
+  grid.className = 'adm-tpick__grid';
+  grid.style.gridTemplateColumns = `repeat(${COLS}, 18px)`;
+  const label = Object.assign(document.createElement('div'), { className: 'adm-tpick__label', textContent: 'Wybierz rozmiar tabeli' });
+  const cells: HTMLElement[] = [];
+  for (let r = 1; r <= ROWS; r++)
+    for (let col = 1; col <= COLS; col++) {
+      const cell = document.createElement('span');
+      cell.dataset.r = String(r);
+      cell.dataset.c = String(col);
+      cells.push(cell);
+    }
+  grid.append(...cells);
+  pop.append(grid, label);
+
+  const mark = (r: number, col: number) => {
+    for (const cell of cells) cell.classList.toggle('is-on', Number(cell.dataset.r) <= r && Number(cell.dataset.c) <= col);
+    label.textContent = r ? `${col} × ${r}  (kolumny × wiersze, 1. wiersz to nagłówek)` : 'Wybierz rozmiar tabeli';
+  };
+  const close = () => {
+    closeTablePicker = null;
+    pop.remove();
+    document.removeEventListener('mousedown', outside, true);
+    document.removeEventListener('keydown', onKey, true);
+  };
+  const outside = (e: MouseEvent) => {
+    if (!pop.contains(e.target as globalThis.Node) && e.target !== anchor) close();
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+      editor.commands.focus();
+    }
+  };
+
+  grid.addEventListener('mouseover', (e) => {
+    const cell = (e.target as HTMLElement).closest<HTMLElement>('span[data-r]');
+    if (cell) mark(Number(cell.dataset.r), Number(cell.dataset.c));
+  });
+  grid.addEventListener('mouseleave', () => mark(0, 0));
+  grid.addEventListener('mousedown', (e) => e.preventDefault());
+  grid.addEventListener('click', (e) => {
+    const cell = (e.target as HTMLElement).closest<HTMLElement>('span[data-r]');
+    if (!cell) return;
+    close();
+    // tabela w Markdown musi mieć wiersz nagłówka, więc minimum to 2 wiersze
+    const rows = Math.max(2, Number(cell.dataset.r));
+    editor.chain().focus().insertTable({ rows, cols: Number(cell.dataset.c), withHeaderRow: true }).run();
+  });
+
+  const box = anchor.getBoundingClientRect();
+  pop.style.left = `${box.left + window.scrollX}px`;
+  pop.style.top = `${box.bottom + window.scrollY + 4}px`;
+  document.body.append(pop);
+  closeTablePicker = close;
+  document.addEventListener('mousedown', outside, true);
+  document.addEventListener('keydown', onKey, true);
+}
+
 // ---------- pasek narzędzi ----------
 
 type Btn = { id: string; label: string; title: string; run: () => unknown; active?: () => boolean; enabled?: () => boolean };
@@ -486,7 +555,11 @@ export function createEditor(mount: HTMLElement, html: string, ctx: EditorContex
       { id: 'ul', label: '• Lista', title: 'Lista punktowana', run: () => c().toggleBulletList().run(), active: () => editor.isActive('bulletList') },
       { id: 'ol', label: '1. Lista', title: 'Lista numerowana', run: () => c().toggleOrderedList().run(), active: () => editor.isActive('orderedList') },
       { id: 'quote', label: '❝', title: 'Cytat', run: () => c().toggleBlockquote().run(), active: () => editor.isActive('blockquote') },
-      { id: 'table', label: '▦ Tabela', title: 'Wstaw tabelę', run: () => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run() },
+      { id: 'table', label: '▦ Tabela', title: 'Wstaw tabelę', run: () => {
+          const anchor = buttons.find((b) => b.def.id === 'table')?.btn;
+          if (!anchor) return;
+          tablePicker(editor, anchor);
+        } },
     ],
     [
       { id: 'cta', label: 'Przycisk', title: 'Przycisk CTA', run: () => ctaDialog(editor) },
@@ -573,8 +646,10 @@ export function createEditor(mount: HTMLElement, html: string, ctx: EditorContex
     if (editor.isActive('table')) {
       context.append(
         info('<b>Tabela</b>'),
-        ctxBtn('+ wiersz', () => c().addRowAfter().run()),
-        ctxBtn('+ kolumna', () => c().addColumnAfter().run()),
+        ctxBtn('+ wiersz nad', () => c().addRowBefore().run()),
+        ctxBtn('+ wiersz pod', () => c().addRowAfter().run()),
+        ctxBtn('+ kolumna z lewej', () => c().addColumnBefore().run()),
+        ctxBtn('+ kolumna z prawej', () => c().addColumnAfter().run()),
         ctxBtn('− wiersz', () => c().deleteRow().run()),
         ctxBtn('− kolumna', () => c().deleteColumn().run()),
         ctxBtn('Usuń tabelę', () => c().deleteTable().run(), 'danger'),

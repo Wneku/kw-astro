@@ -752,3 +752,35 @@ astro-dev-toolbar {
 .adm-toast[data-kind='error'] {
   background: #c62828;
 }
+
+/* wybór rozmiaru tabeli (siatka jak w Google Docs) */
+.adm-tpick {
+  position: absolute;
+  z-index: 50;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.15);
+}
+.adm-tpick__grid {
+  display: grid;
+  gap: 3px;
+}
+.adm-tpick__grid span {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 2px;
+  background: #fff;
+  cursor: pointer;
+}
+.adm-tpick__grid span.is-on {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.adm-tpick__label {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-muted);
+}

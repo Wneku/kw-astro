@@ -215,6 +215,8 @@ const crumbs = [
   }
   .post-body {
     display: grid;
+    /* minmax(0, …) – szeroka tabela czy długi kod nie rozepchną kolumny pod spis treści */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2xl);
     min-width: 0;
     max-width: 780px;

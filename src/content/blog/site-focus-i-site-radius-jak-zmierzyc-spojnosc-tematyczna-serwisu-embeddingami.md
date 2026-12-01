@@ -10,7 +10,7 @@ faq:
     answer: Nie wiadomo. Pole siteRadius istnieje w ujawnionej dokumentacji Content Warehouse API, ale dokumentacja nie mówi, czy i jak wpływa na ranking. Google po wycieku przestrzegał przed wnioskami z informacji wyrwanych z kontekstu lub nieaktualnych.
   - question: Jaki model embeddingów wybrać do polskich treści?
     answer: Do polskich treści dobrze sprawdza się gemini-embedding-001, którego używa notatnik. Ważniejsze od wyboru modelu jest to, żeby używać zawsze tego samego i z tymi samymi ustawieniami, bo wyniki z różnych modeli nie są porównywalne.
-  - question: le podstron potrzeba, żeby pomiar miał sens?
+  - question: Ile podstron potrzeba, żeby pomiar miał sens?
     answer: Sensowny pomiar zaczyna się od ok. 30 podstron z treścią. Przy mniejszych serwisach pojedyncza strona mocno przesuwa centroid i wynik jest niestabilny. Mniejszy serwis też można zmierzyć, ale wynik traktuj jako orientacyjny.
   - question: Czy mogę mierzyć spójność serwisu konkurencji?
     answer: "Tak, tym samym notatnikiem: wystarczy wpisać w SITEMAP_URL sitemapę konkurenta. Pamiętaj, że notatnik pobiera każdą stronę po kolei z jego serwera, więc przy dużych serwisach ustaw rozsądny MAX_URLS i szanuj zasady z pliku robots.txt."
