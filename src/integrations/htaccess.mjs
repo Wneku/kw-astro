@@ -35,6 +35,22 @@ export default function htaccess({ host = 'kamilwnek.pl' } = {}) {
 
         const hostRe = escapeRe(host);
 
+        // Wersja testowa (dev.kamilwnek.pl): ochrona hasłem z panelu seohost. Panel zapisuje ją w .htaccess,
+        // a wdrożenie ten plik nadpisuje – dlatego te linie są tutaj. Hasło jest w pliku .htpasswd poza public_html
+        // (zmieniasz je w panelu), tu jest tylko ścieżka do niego. Produkcja tego bloku nie dostaje.
+        const testAuth =
+          process.env.DEPLOY_ENV === 'test'
+            ? `
+# ochrona hasłem wersji testowej (panel seohost)
+AuthName dev
+AuthGroupFile /dev/null
+AuthType Basic
+AuthUserFile /home/srv81455/domains/dev.kamilwnek.pl/.htpasswd/public_html/.htpasswd
+require valid-user
+ErrorDocument 401 "Unauthorized Access"
+`
+            : '';
+
         const content = `# Wygenerowane automatycznie przez src/integrations/htaccess.mjs – nie edytuj w dist/
 Options -MultiViews -Indexes
 DirectoryIndex index.html
@@ -105,7 +121,7 @@ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 <IfModule mod_deflate.c>
 AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml application/rss+xml image/svg+xml
 </IfModule>
-`;
+${testAuth}`;
         await fs.writeFile(path.join(out, '.htaccess'), content);
         logger.info('zapisano .htaccess');
       },
