@@ -13,6 +13,32 @@ export type PageType = 'WebPage' | 'ProfilePage' | 'CollectionPage' | 'ContactPa
 export type SchemaNode = Record<string, unknown>;
 
 export const abs = (href: string) => new URL(href, SITE.url).href;
+
+/**
+ * Data do schemy i meta tagów (ISO 8601).
+ *  - z godziną (pubDate: 2026-12-03T09:30:00+01:00) → czas polski ze strefą: 2026-12-03T09:30:00+01:00
+ *  - sam dzień (pubDate: 2026-04-09, starsze wpisy) → 2026-04-09, bez wymyślonej godziny
+ */
+export function isoDate(d: Date): string {
+  if (!d.getUTCHours() && !d.getUTCMinutes() && !d.getUTCSeconds() && !d.getUTCMilliseconds()) return d.toISOString().slice(0, 10);
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Warsaw',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+      timeZoneName: 'longOffset',
+    })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value]),
+  );
+  const offset = p.timeZoneName.replace('GMT', '') || '+00:00';
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}${offset}`;
+}
 const stripHtml = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 export const ID = {
@@ -149,8 +175,8 @@ export function blogPostingNode(opts: {
     headline: opts.headline,
     description: opts.description,
     ...(opts.image && { image: { '@type': 'ImageObject', ...opts.image, url: abs(opts.image.url) } }),
-    datePublished: opts.datePublished.toISOString(),
-    dateModified: (opts.dateModified ?? opts.datePublished).toISOString(),
+    datePublished: isoDate(opts.datePublished),
+    dateModified: isoDate(opts.dateModified ?? opts.datePublished),
     author: ref(ID.person),
     publisher: ref(ID.person),
     mainEntityOfPage: ref(ID.on(opts.path, 'webpage')),
@@ -222,8 +248,8 @@ export function buildGraph(opts: {
     isPartOf: ref(ID.website),
     ...(page.about && { about: page.about }),
     ...(page.primaryImage && { primaryImageOfPage: { '@type': 'ImageObject', url: abs(page.primaryImage) } }),
-    ...(opts.datePublished && { datePublished: opts.datePublished.toISOString() }),
-    ...(opts.dateModified && { dateModified: opts.dateModified.toISOString() }),
+    ...(opts.datePublished && { datePublished: isoDate(opts.datePublished) }),
+    ...(opts.dateModified && { dateModified: isoDate(opts.dateModified) }),
     ...(opts.crumbs?.length && { breadcrumb: ref(`${url}#breadcrumb`) }),
     ...(hasFaq
       ? {

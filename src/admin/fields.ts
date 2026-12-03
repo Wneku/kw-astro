@@ -10,7 +10,7 @@ export type Field =
   | { type: 'heading'; label: string }
   | { type: 'text' | 'textarea' | 'markdown'; name: string; label: string; help?: string; required?: boolean; max?: number; rows?: number }
   | { type: 'number'; name: string; label: string; help?: string; required?: boolean }
-  | { type: 'date'; name: string; label: string; help?: string; required?: boolean; today?: boolean }
+  | { type: 'date'; name: string; label: string; help?: string; required?: boolean; today?: boolean; /** pole godziny obok daty (czas polski) */ time?: boolean }
   | { type: 'checkbox'; name: string; label: string; help?: string }
   | { type: 'select'; name: string; label: string; help?: string; options: Option[] }
   | { type: 'categories'; name: string; label: string }
@@ -64,8 +64,8 @@ export const COLLECTIONS: Record<string, Collection> = {
       ...seo,
       { type: 'heading', label: 'Publikacja' },
       { type: 'checkbox', name: 'draft', label: 'Szkic', help: 'Zaznaczone = wpis nie pojawi się na stronie' },
-      { type: 'date', name: 'pubDate', label: 'Data publikacji', required: true, today: true },
-      { type: 'date', name: 'updatedDate', label: 'Data aktualizacji', today: true },
+      { type: 'date', name: 'pubDate', label: 'Data publikacji', required: true, today: true, time: true },
+      { type: 'date', name: 'updatedDate', label: 'Data aktualizacji', today: true, time: true },
       { type: 'categories', name: 'categories', label: 'Kategorie' },
       { type: 'heading', label: 'Okładka' },
       { type: 'image', name: 'cover', label: 'Obrazek okładki' },

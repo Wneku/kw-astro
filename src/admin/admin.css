@@ -784,3 +784,14 @@ astro-dev-toolbar {
   font-size: 13px;
   color: var(--color-muted);
 }
+
+/* godzina obok daty publikacji */
+.adm .adm-row input[type='date'] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.adm .adm-row input.adm-time {
+  flex: 0 0 6.2em;
+  width: 6.2em;
+  min-width: 0;
+}

@@ -25,6 +25,16 @@ const post = <T = any>(path: string, body: unknown) => api<T>(path, { method: 'P
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)!;
 const today = () => new Date().toLocaleDateString('sv-SE');
+const nowTime = () => new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' });
+/** przesunięcie strefy Polski dla danego dnia i godziny: +01:00 zimą, +02:00 latem */
+const warsawOffset = (date: string, time: string) => {
+  const name = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Warsaw', timeZoneName: 'longOffset' })
+    .formatToParts(new Date(`${date}T${time}:00Z`))
+    .find((p) => p.type === 'timeZoneName')?.value;
+  return name?.replace('GMT', '') || '+00:00';
+};
+/** data (+ opcjonalnie godzina) do zapisu w pliku: 2026-12-03 albo 2026-12-03T09:30:00+01:00 */
+const dateValue = (date: string, time: string) => (date && time ? `${date}T${time}:00${warsawOffset(date, time)}` : date || undefined);
 const isEmpty = (v: unknown) => v === undefined || v === null || v === '' || v === false || (Array.isArray(v) && v.length === 0);
 /** ścieżka z pliku .md (np. ../../assets/…) → adres obrazka w edytorze */
 const fileUrl = (fileDir: string, rel: string) => {
@@ -86,6 +96,22 @@ function renderField(f: Field, value: any, ctx: FieldCtx): { el: HTMLElement; ge
       return { el: wrap, get, validate: required(get) };
     }
     case 'date': {
+      if (f.time) {
+        // data + godzina (czas polski). Bez godziny zapisuje się sam dzień, jak dotąd.
+        wrap.innerHTML = `<label>${label}<span class="adm-row"><input type="date"><input type="time" class="adm-time" title="Godzina (czas polski) – trafia do schemy. Puste = sam dzień"><button type="button" class="adm-small">teraz</button></span></label>${help}`;
+        const [dateIn, timeIn] = wrap.querySelectorAll<HTMLInputElement>('input');
+        const raw = value instanceof Date ? value.toISOString() : String(value ?? '');
+        dateIn.value = raw.slice(0, 10);
+        // godzina zapisana w pliku jest już czasem polskim (np. 09:30:00+01:00) – bierzemy ją wprost
+        timeIn.value = /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(raw) && !/Z$/.test(raw) ? raw.slice(11, 16) : '';
+        $('button', wrap).addEventListener('click', () => {
+          dateIn.value = today();
+          timeIn.value = nowTime();
+          dateIn.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        const get = () => dateValue(dateIn.value, timeIn.value);
+        return { el: wrap, get, validate: required(get) };
+      }
       wrap.innerHTML = `<label>${label}<span class="adm-row"><input type="date"><button type="button" class="adm-small">dziś</button></span></label>${help}`;
       const input = $<HTMLInputElement>('input', wrap);
       input.value = value ? String(value).slice(0, 10) : '';
@@ -353,7 +379,7 @@ class View {
   defaults(): Record<string, any> {
     const d: Record<string, any> = {};
     for (const f of this.def.fields) {
-      if (f.type === 'date' && f.required) d[f.name] = today();
+      if (f.type === 'date' && f.required) d[f.name] = f.time ? dateValue(today(), nowTime()) : today();
       if (f.type === 'select' && f.name === 'group') d[f.name] = f.options[0].value;
     }
     if (this.collection === 'oferta') d.faqTitle = 'Najczęściej zadawane pytania i odpowiedzi';
