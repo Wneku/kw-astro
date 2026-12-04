@@ -31,7 +31,7 @@ Information gain to nowa, prawdziwa i przydatna informacja, której czytelnik ni
 - **Definicja**. Information gain to przyrost informacji ponad to, co odbiorca już widział. Liczy się na poziomie twierdzeń i fragmentów, nie całej strony.
 - **Patent i jego granice**. Patent Google opisuje ocenę nowych dokumentów względem dokumentów już pokazanych użytkownikowi. Nie opisuje porównania strony z top 10 ani liczenia encji.
 - **Skąd go brać?** Z sześciu źródeł: własnego pomiaru, testu, korekty błędu, aktualizacji ze źródła pierwotnego, warunku brzegowego i decyzji eksperta z uzasadnieniem.
-- **Jak sprawdzić?&#x20;**&#x50;ięcioma prostymi testami: pod-pytania, ramka tematu, porównanie atrybutów, konkretne twierdzenia i porównanie fragmentów z konkurencją.
+- **Jak sprawdzić?** Pięcioma prostymi testami: pod-pytania, ramka tematu, porównanie atrybutów, konkretne twierdzenia i porównanie fragmentów z konkurencją.
 
 </Ramka>
 
@@ -55,7 +55,7 @@ Patent “Contextual estimation of link information gain” opisuje ocenę dokum
 
 Podstawowe dane: zgłoszenie z priorytetem **18.10.2018**, publikacja wniosku US20200349181A1 **05.11.2020**, przyznanie patentu US11354342B2 **07.06.2022**, właściciel Google LLC, 16 zastrzeżeń. Rodzina ma w USA trzy kontynuacje: US11720613B2, US12013887B2 i US12326889B2.
 
-Zastrzeżenie 1. Gdy asystent już pokazał użytkownikowi kilka dokumentów na ten temat, model uczenia maszynowego ocenia kolejne dokumenty według tego, ile nowego wnoszą względem już pokazanych, i ustala ich kolejność. Dla praktyka SEO istotne jest to, że model może porównywać dokumenty na podstawie ich reprezentacji semantycznych, np. embeddingów. Pozwala to ocenić prawdopodobieństwo znaczenia tekstów, a nie tylko występowania tych samych słów.
+Zastrzeżenie 1. Gdy asystent już pokazał użytkownikowi kilka dokumentów na ten temat, model uczenia maszynowego ocenia kolejne dokumenty według tego, ile nowego wnoszą względem już pokazanych, i ustala ich kolejność. Dla praktyka SEO istotne jest to, że model może porównywać dokumenty na podstawie ich reprezentacji semantycznych, np. embeddingów. Pozwala to ocenić podobieństwo znaczenia tekstów, a nie tylko to, czy występują w nich te same słowa.
 
 ![uproszczony schemat wyboru dokumentów przez AI](../../assets/images/blog/information-gain-w-seo-jak-tworzyc-tresci-ktore-wnosza-cos-nowego/uproszczony-schemat-wyboru-dokumentow.png)
 
@@ -99,7 +99,7 @@ Information gain to nie to samo co unikalność w antyplagiacie, długość ani 
 | Content gap              | Temat nieobecny u konkurencji                             | Sekcja o czymś, czego nikt nie opisał, bo nikt tego nie potrzebuje                                                                                                      |
 | Kompletność              | Pokrycie tematów, które mają wszyscy                      | Tekst, który ma wszystko, co ma konsensus i nic ponad to                                                                                                                |
 
-Dobra treść powinna zarówno odpowiadać na podstawowe pytania czytelnika, jak i dostarczać informacji wykraczających poza to, co opisuje konkurencja. Pokrycie konsensusu sprawia, że tekst odpowiada na podstawowe pytania i nie wygląda na niekompletny. **Przyrost** sprawia, że ma powód istnieć obok dziesięciu innych. W metodologii semantycznego SEO do planowania tych dwóch warstw można wykorzystać atrybuty **ROOT** (podstawowe elementy tematu) i **UNIQUE** (elementy rzadko opisywane przez konkurencję). Pokazuję to w części o planowaniu briefu.
+Dobra treść powinna zarówno odpowiadać na podstawowe pytania czytelnika, jak i dostarczać informacji wykraczających poza to, co opisuje konkurencja. Pokrycie konsensusu sprawia, że tekst odpowiada na podstawowe pytania i nie wygląda na niekompletny. **Przyrost** sprawia, że ma powód istnieć obok dziesięciu innych. W metodologii semantycznego SEO do planowania tych dwóch warstw można wykorzystać atrybuty **ROOT** (podstawowe elementy tematu) i **UNIQUE** (elementy rzadko opisywane przez konkurencję). Atrybut ROOT występuje w 5 lub więcej tekstach z top 10, UNIQUE w 0-2; ta druga grupa to kandydaci na information gain.
 
 ## Skąd brać information gain? Sześć typów nowej informacji
 
@@ -129,7 +129,7 @@ Tak wygląda proces, którego używam przy każdym briefie:
 5. **Weryfikacja**. Każdy atrybut UNIQUE sprawdzam w źródle pierwotnym. Rzadkość atrybutu nie oznacza jeszcze jego wartości. Informacja przypisana do niego może być błędna, nieaktualna lub nieistotna dla czytelnika.
 6. **Przypisanie**. Zweryfikowane atrybuty UNIQUE trafiają do leadu i do osobnych sekcji, a nie ostatniego akapitu.
 
-Prawdziwe liczby z briefu tego artykułu: w 8 tekstach z top 10 było 7 atrybutów ROOT, 3 RARE i 10 UNIQUE, z czego 4 nie miał żaden tekst. Wśród nich: aktualna dokumentacja Google z 2.12.2026, EAV jako mapa nowej informacji i sposoby sprawdzenia tekstu przed publikacją.
+Prawdziwe liczby z briefu tego artykułu: w 8 tekstach z top 10 było 7 atrybutów ROOT, 3 RARE i 10 UNIQUE, z czego 4 nie pojawiły się w żadnym tekście. Wśród nich: aktualna dokumentacja Google z 2.12.2026, EAV jako mapa nowej informacji i sposoby sprawdzenia tekstu przed publikacją.
 
 Ważne rozróżnienie: **UNIQUE w macierzy oznacza atrybut rzadko opisywany w top 10**. Information gain oznacza natomiast nową, prawdziwą i przydatną informację. Może ona dotyczyć zarówno pominiętego atrybutu UNIQUE, jak i powszechnie opisywanego atrybutu ROOT, jeśli dostarczymy na jego temat nowych danych. Macierz daje listę kandydatów, nie gotowy wynik. Przy information gain jedna z rzadkich tez w wynikach brzmi “Google porównuje stronę z top 10 i liczy encje”. Jest rzadka, bo nie wynika z patentu.
 
@@ -139,9 +139,9 @@ Nie ma jednego wskaźnika, który pokaże, ile nowej informacji wnosi tekst. Mo�
 
 1. **Rozbij temat na pytania szczegółowe**. Wykorzystaj logikę query fan-out, czyli rozbij główne zapytanie na powiązane pytania i zagadnienia. Dla frazy “information gain w SEO” mogą to być pytania: “Czy information gain jest czynnikiem rankingowym?”, “Jak zmierzyć przyrost informacji?” lub “Czy information gain wymaga własnych badań?”. Sprawdź, na które pytania konkurencja nie odpowiada lub odpowiada powierzchownie. To potencjalne miejsce na dodanie nowej informacji.
 2. **Przeanalizuj ramkę semantyczną tematu**. Ramka semantyczna pozwala opisać dane zjawisko przez elementy i relacje, które nadają mu znaczenie: kto wykonuje działanie, czego dotyczy, jak przebiega, w jakich warunkach i z jakim skutkiem. Sprawdź, które z tych elementów konkurencja pomija. Przykładowo teksty o crawl budgecie mogą wyjaśniać jego definicję i metody optymalizacji, a nie odpowiadać na pytanie, kiedy właściciel małej witryny powinien się nim interesować. Analiza ramki pomaga znaleźć takie pominięte warunki, ograniczenia i wyjątki.
-3. **Porównaj atrybuty i ich wartości**. Dodaj swój tekst do macierzy EAV z poprzedniej części. Sprawdź, czy opisujesz atrybuty, które konkurencja pomija (UNIQUE), oraz czy dostarczasz nowych wartości dla atrybutów już przez nią opisanych (ROOT i RARE). Przykładowo wszyscy mogą opisywać patent Google, ale nie uwzględniać jego późniejszych kontynuacji. Atrybut pozostaje ten sam, ale informacja jest nowa.
+3. **Porównaj atrybuty i ich wartości**. Dodaj swój tekst do macierzy EAV zbudowanej z tekstów z top 10 (encja, atrybut, wartość dla każdego tekstu). Sprawdź, czy opisujesz atrybuty, które konkurencja pomija (UNIQUE), oraz czy dostarczasz nowych wartości dla atrybutów już przez nią opisanych (ROOT i RARE). Przykładowo wszyscy mogą opisywać patent Google, ale nie uwzględniać jego późniejszych kontynuacji. Atrybut pozostaje ten sam, ale informacja jest nowa.
 4. **Zidentyfikuj konkretne twierdzenia**. Wyodrębnij z tekstu konkretne informacje, które można zweryfikować, np. fakty, wyniki pomiarów, ograniczenia lub wnioski. Następnie sprawdź, czy konkurencja przekazuje te same informacje, nawet jeśli używa innych słów. Twierdzenia bez odpowiednika w analizowanych tekstach są kandydatami na information gain. Możesz policzyć ich udział we wszystkich twierdzeniach artykułu, aby porównać różne wersje tekstu. Sam wynik nie mówi jednak nic o ich prawdziwości ani przydatności.
-5. **Porównaj podobieństwo semantyczne fragmentów**. Podziel swój tekst i teksty konkurencji na fragmenty, np. akapity, a następnie zamień je na embeddingi za pomocą tego samego modelu. Dla każdego własnego fragmentu znajdź najbardziej podobny znaczeniowo fragment w tekstach konkurencji, wykorzystując podobieństwo cosinusowe (cosine similarity). Niski wynik podobieństwa wskazuje fragment, które warto sprawdzić pod kątem nowych informacji. Wysoki wynik może wskazywać na powtarzanie konsensusu. W obu przypadkach potrzebna jest dodatkowa analiza treści, ponieważ podobne znaczeniowo akapity mogą różnić się istotnymi faktami.
+5. **Porównaj podobieństwo semantyczne fragmentów**. Podziel swój tekst i teksty konkurencji na fragmenty, np. akapity, a następnie zamień je na embeddingi za pomocą tego samego modelu. Dla każdego własnego fragmentu znajdź najbardziej podobny znaczeniowo fragment w tekstach konkurencji, wykorzystując podobieństwo cosinusowe (cosine similarity). Niski wynik podobieństwa wskazuje fragmenty, które warto sprawdzić pod kątem nowych informacji. Wysoki wynik może wskazywać na powtarzanie konsensusu. W obu przypadkach potrzebna jest dodatkowa analiza treści, ponieważ podobne znaczeniowo akapity mogą różnić się istotnymi faktami.
 
 W przypadku tego artykułu analiza konkurencji pokazała, że większość tekstów wymienia podobne źródła information gain: własne dane, badania i wiedzę ekspertów. Znacznie rzadziej pokazuje konkretne przykłady pozyskiwania takich informacji i sposoby ich weryfikacji. Dlatego rozbudowałem tę część artykułu, a opis patentu ograniczyłem do elementów istotnych dla praktyka SEO. Informacji, które tworzą konsensus, nie trzeba na siłę przedstawiać jako nowych. Wystarczy przekazać je zwięźle i poprawnie.
 
@@ -153,8 +153,8 @@ Brak podobnej informacji w innych źródłach może wynikać z tego, że jest on
 
 Cztery przypadki:
 
-1. **Fałsz**. Informacja jest nowa, bo nikt jej nie napisał, a nikt jej nie napisał, bo jest nieprawdziwa. Przykład z wyników dla danego tematu “Google porównuje stronę z top 10 i liczy unikalne encje”. To nowość względem patentu, ale z patentu nie wynika.
-2. **Nietrafność**. Ciekawostka obok tego, po co przyszedł czytelnik. Historia patentu nie pomaga komuś, kto chce wiedzieć, co dopisać do briefu.
+1. **Fałsz**. Informacja jest nowa, bo nikt jej nie napisał, a nikt jej nie napisał, bo jest nieprawdziwa. Przykład z wyników dla danego tematu: “Google porównuje stronę z top 10 i liczy unikalne encje”. To nowość względem patentu, ale z patentu nie wynika.
+2. **Nietrafność**. Ciekawostka obok tego, po co przyszedł czytelnik. Pełna treść 16 zastrzeżeń patentu nie pomaga komuś, kto chce wiedzieć, co dopisać do briefu. Dlatego w tym tekście cytuję tylko zastrzeżenie 1.
 3. **Szum**. Dane bez interpretacji. Tabela z liczbami, z której nie wynika żadna decyzja, jest nowa i bezużyteczna.
 4. **Skala**. Strony tworzone pod każdy wariant zapytania i każde zapytanie fan-out. Google w dokumentacji z 02.12.2026 nazywa to wprost naruszeniem zasad dotyczących masowo tworzonych treści. Zasada obowiązuje niezależnie od tego, czy treść napisał człowiek, czy model AI.
 
@@ -162,7 +162,7 @@ Reguła, której pilnuję w briefach: **każdy element information gain ma źró
 
 ## Information gain w strategii contentowej na 2027 rok
 
-W strategii contentowej na 2027 roku information gain traktuję jako element, który należy zaplanować na etapie briefu. Zanim rozpocznie się pisanie artykułu, określam, jakie nowe informacje ma on dostarczyć i skąd zostaną pozyskane. Każdy tekst powinien zawierać przynajmniej jeden wartościowy element, którego nie da się uzyskać przez samo streszczenie wyników z top 10.
+W strategii contentowej na 2027 roku information gain traktuję jest elementem, który należy zaplanować na etapie briefu. Zanim rozpocznie się pisanie artykułu, określam, jakie nowe informacje ma on dostarczyć i skąd zostaną pozyskane. Każdy tekst powinien zawierać przynajmniej jeden wartościowy element, którego nie da się uzyskać przez samo streszczenie wyników z top 10.
 
 W praktyce to trzy zasady:
 
@@ -172,18 +172,12 @@ W praktyce to trzy zasady:
 
 Chcesz sprawdzić, które Twoje teksty powtarzają konsensus? W ramach [audytu SEO](/oferta/audyt-seo/) mierzę nowość treści względem top 10 i wskazuję fragmenty do przepisania. Pojedyncze teksty i briefy omówimy na [konsultacji SEO](/oferta/konsultacje-seo/).
 
-**Źródła**
+## **Źródła**
 
 - Patent Google „Contextual estimation of link information gain”, US11354342B2: <LinkRel href="https://patents.google.com/patent/US11354342B2/en" nofollow>https\://patents.google.com/patent/US11354342B2/en</LinkRel>
 - Google Search Central, „Optimizing your website for generative AI features on Google Search” (aktualizacja 2.12.2026): <LinkRel href="https://developers.google.com/search/docs/appearance/ai-features" nofollow>https\://developers.google.com/search/docs/appearance/ai-features</LinkRel>
 - Google Search Central, „Creating helpful, reliable, people-first content” (aktualizacja 5.10.2026): <LinkRel href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" nofollow>https\://developers.google.com/search/docs/fundamentals/creating-helpful-content</LinkRel>
-
-  <LinkRel href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" nofollow>4.Google</LinkRel>
 - Search Central Blog, „Top ways to ensure your content performs well in Google's AI experiences on Search” (21.05.2025): <LinkRel href="https://developers.google.com/search/blog/2025/05/succeeding-in-ai-search" nofollow>https\://developers.google.com/search/blog/2025/05/succeeding-in-ai-search</LinkRel>
-
-  <LinkRel href="https://developers.google.com/search/blog/2025/05/succeeding-in-ai-search" nofollow>5.Google</LinkRel>
 - Search Central, „Spam policies for Google web search”, sekcja scaled content abuse (aktualizacja 23.11.2026): <LinkRel href="https://developers.google.com/search/docs/essentials/spam-policies" nofollow>https\://developers.google.com/search/docs/essentials/spam-policies</LinkRel>
-
-  <LinkRel href="https://developers.google.com/search/docs/essentials/spam-policies" nofollow>6.Google</LinkRel>,
 - „Myths and facts about crawling”: <LinkRel href="https://developers.google.com/crawling/docs/myths-about-crawling" nofollow>https\://developers.google.com/crawling/docs/myths-about-crawling</LinkRel>
 - Google, przewodnik o crawl budgecie (aktualizacja 22.07.2026): <LinkRel href="https://developers.google.com/crawling/docs/crawl-budget" nofollow>https\://developers.google.com/crawling/docs/crawl-budget</LinkRel>
